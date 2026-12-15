@@ -36,7 +36,7 @@
 
 ### 1. 拿骨架
 
-从本仓库 Releases 下载 `base.iso`（105,234,432 字节），核对：
+从本仓库 [Releases](https://github.com/LiangQingKuai/llm-asm-qwen4-sm86-iso/releases/latest) 下载 `base.iso`（105,234,432 字节），核对：
 
 ```
 sha256  b1e6abef3d493de51ce567f850afedaf4c9d50efc573e9e4542f03db419e610e
