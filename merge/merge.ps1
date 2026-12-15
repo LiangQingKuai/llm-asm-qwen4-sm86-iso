@@ -155,11 +155,11 @@ try {
     Write-Host "  [3/4] shard 1"
     Copy-Range $fs $Shard1 $ggufSz 'shard 1' 0
     Write-Host "  [4/4] shard 2 + tail pad"
-    $padLen = [int]$pleOff - $fs.Position
-    if ($padLen -gt 0) { $fs.Write((New-Object byte[] $padLen), 0, $padLen) }
+    $padLen = [int64]$pleOff - $fs.Position
+    if ($padLen -gt 0) { $fs.Write((New-Object byte[] ([int]$padLen)), 0, [int]$padLen) }
     Copy-Range $fs $Shard2 $pleSz 'shard 2' $ggufSz
-    $padLen = [int]($finalSz - $fs.Position)
-    if ($padLen -gt 0) { $fs.Write((New-Object byte[] $padLen), 0, $padLen) }
+    $padLen = [int64]($finalSz - $fs.Position)
+    if ($padLen -gt 0) { $fs.Write((New-Object byte[] ([int]$padLen)), 0, [int]$padLen) }
     $fs.Flush($true)
 } finally { $fs.Dispose() }
 Write-Progress -Activity 'merging' -Completed
